@@ -2,14 +2,16 @@
 
   download   adjusted closes 2010 - Nov 2026 (stocks/ETFs) and Nov 2017 - Nov 2026 (crypto)
   dev        signal panels + baselines on data CUT at 31 Dec 2022 (development period)
-  holdout    the frozen rule (research/pilot2_rule.json) on 2023 - Nov 2026, run once
+  holdout    moved: the frozen rule was run on the holdout by experiments/pilot2_final.py
+             (see below); this command only points there
 
-Run:  .venv/bin/python experiments/run_pilot2.py download|dev|holdout
+Run:  .venv/bin/python experiments/run_pilot2.py download|dev
+The holdout (2023 - Nov 2026, frozen rule research/pilot2_rule.json, run once):
+      .venv/bin/python experiments/pilot2_final.py download2|build|report
 """
 
 from __future__ import annotations
 
-import json
 import pickle
 import sys
 import warnings
@@ -95,9 +97,12 @@ if __name__ == "__main__":
     elif cmd == "dev":
         build(DEV_END, "dev")
     elif cmd == "holdout":
-        rule_file = ROOT / "research" / "pilot2_rule.json"
-        assert rule_file.exists(), "freeze the rule first (research/pilot2_rule.json)"
-        from pilot2_holdout import main  # written and checksummed at the freeze
-
-        build(None, "full")
-        main(json.load(open(rule_file)))
+        # The holdout was run once, with experiments/pilot2_final.py (it also covers the
+        # wider universe of deviation D1). The module this command used to import,
+        # pilot2_holdout, was never written, so the command is kept only as a pointer.
+        sys.exit(
+            "The holdout is run by experiments/pilot2_final.py:\n"
+            "  .venv/bin/python experiments/pilot2_final.py download2\n"
+            "  .venv/bin/python experiments/pilot2_final.py build\n"
+            "  .venv/bin/python experiments/pilot2_final.py report"
+        )

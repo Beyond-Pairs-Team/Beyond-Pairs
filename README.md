@@ -24,7 +24,7 @@ Pairs trading bets that two related prices move back together. We study the deci
 - **Known truth first.** Every method is tested on simulated markets where the right answer is known, before it touches real prices.
 - **Only the past.** All backtests are walk-forward: models are re-estimated every 50 days using data up to that day only, with tests that check no future price can change a past decision.
 - **Settings fixed before testing.** The robustness level and entry threshold were chosen on one set of simulated markets and tested on fresh ones. The real-data plans were written and locked by checksum before any price was downloaded.
-- **Frozen claims.** What we claim, and the exact wording, is fixed in [research/claims.md](research/claims.md). The code that produced it is preserved at the git tag [`v1.0-frozen`](https://github.com/Gonzalo-juste/Beyond-Pairs/tree/v1.0-frozen).
+- **Frozen claims.** What we claim, and the exact wording, is fixed in [research/claims.md](research/claims.md). The code that produced it is preserved at the git tag [`v1.0-frozen`](https://github.com/Beyond-Pairs-Team/Beyond-Pairs/tree/v1.0-frozen).
 - **Negative results reported.** Including the two real-data studies, which did not find a profitable strategy.
 
 ## Reproduce
